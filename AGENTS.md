@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Clinic content (name, opening hours, doctors, prices) lives in `src/lib/clinic-data.ts`; pages read it from there and never hard-code it. Why: one place to change when the clinic's details change.
+- Signed-in pages live under `src/routes/_authenticated/`; `/` and `/auth` are the only public pages. Why: the layout there is the single sign-in gate.

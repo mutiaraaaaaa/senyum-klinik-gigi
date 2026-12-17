@@ -10,33 +10,94 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedBerandaRouteImport } from './routes/_authenticated/beranda'
+import { Route as AuthenticatedDokterRouteImport } from './routes/_authenticated/dokter'
+import { Route as AuthenticatedHargaRouteImport } from './routes/_authenticated/harga'
+import { Route as AuthenticatedJamBukaRouteImport } from './routes/_authenticated/jam-buka'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedBerandaRoute = AuthenticatedBerandaRouteImport.update({
+  id: '/beranda',
+  path: '/beranda',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDokterRoute = AuthenticatedDokterRouteImport.update({
+  id: '/dokter',
+  path: '/dokter',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedHargaRoute = AuthenticatedHargaRouteImport.update({
+  id: '/harga',
+  path: '/harga',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedJamBukaRoute = AuthenticatedJamBukaRouteImport.update({
+  id: '/jam-buka',
+  path: '/jam-buka',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/beranda': typeof AuthenticatedBerandaRoute
+  '/dokter': typeof AuthenticatedDokterRoute
+  '/harga': typeof AuthenticatedHargaRoute
+  '/jam-buka': typeof AuthenticatedJamBukaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/beranda': typeof AuthenticatedBerandaRoute
+  '/dokter': typeof AuthenticatedDokterRoute
+  '/harga': typeof AuthenticatedHargaRoute
+  '/jam-buka': typeof AuthenticatedJamBukaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/_authenticated/beranda': typeof AuthenticatedBerandaRoute
+  '/_authenticated/dokter': typeof AuthenticatedDokterRoute
+  '/_authenticated/harga': typeof AuthenticatedHargaRoute
+  '/_authenticated/jam-buka': typeof AuthenticatedJamBukaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/auth' | '/beranda' | '/dokter' | '/harga' | '/jam-buka'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/auth' | '/beranda' | '/dokter' | '/harga' | '/jam-buka'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/_authenticated/beranda'
+    | '/_authenticated/dokter'
+    | '/_authenticated/harga'
+    | '/_authenticated/jam-buka'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +109,72 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/beranda': {
+      id: '/_authenticated/beranda'
+      path: '/beranda'
+      fullPath: '/beranda'
+      preLoaderRoute: typeof AuthenticatedBerandaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dokter': {
+      id: '/_authenticated/dokter'
+      path: '/dokter'
+      fullPath: '/dokter'
+      preLoaderRoute: typeof AuthenticatedDokterRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/harga': {
+      id: '/_authenticated/harga'
+      path: '/harga'
+      fullPath: '/harga'
+      preLoaderRoute: typeof AuthenticatedHargaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/jam-buka': {
+      id: '/_authenticated/jam-buka'
+      path: '/jam-buka'
+      fullPath: '/jam-buka'
+      preLoaderRoute: typeof AuthenticatedJamBukaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedBerandaRoute: typeof AuthenticatedBerandaRoute
+  AuthenticatedDokterRoute: typeof AuthenticatedDokterRoute
+  AuthenticatedHargaRoute: typeof AuthenticatedHargaRoute
+  AuthenticatedJamBukaRoute: typeof AuthenticatedJamBukaRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedBerandaRoute: AuthenticatedBerandaRoute,
+  AuthenticatedDokterRoute: AuthenticatedDokterRoute,
+  AuthenticatedHargaRoute: AuthenticatedHargaRoute,
+  AuthenticatedJamBukaRoute: AuthenticatedJamBukaRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
